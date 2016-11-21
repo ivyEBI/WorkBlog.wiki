@@ -3,6 +3,19 @@
 Add and/or verify the file formats specified for array based datasets found in Audit and make them available for the web. And also pull the file_type from audit_file, but use the ERAPRO defined value in preference where both exist and disagree. This will be values such as 'Raw', 'Genotype' for newer AF's. For other values I think we should default to 'Misc' or something as the only way to get this is via a reg-exp which will take a lot of development.I have created a view in EGAPRO with a derived_file_type column which is the file_type derived from the file_name in audit_file: audit_mirror.vw_audit_file_derived_types. This has a list of known file types which it attempts to match to, if it fails the type is 'misc'. The list of known file types is in table
 egapro.array_file_type_to_display. This ensures that we have a 'controlled' set of file_types on display.
 
+E54 description
+
+See screenshots.
+Please populate the file format column in the 'dataset_screenshot'. The file format can be taken from the analysis or run xml, for example:
+
+<FILES>
+
+<FILE filename="UK10K_SCOOP5013826.vcf.gz" filetype="vcf" checksum_method="MD5" checksum="980aad09354c5bc984e23d2f74efdf3b" unencrypted_checksum="641127f130e67cf39a65a5e245c9ecb"/>
+
+</FILES>
+
+An additional column should be added to the dataset table (see screenshot, 'dataset table'), which should indicate the file formats that are found within the dataset. In most cases, datasets are homogenous. Although this is not always the case.
+
 **Q&A**
 * the file type is for each file, so for a dataset I have to select all the types for its files and join them in a comma separated list, correct?Yes. I have created a view with the data in the correct format - audit_mirror.vw_dataset_array_file_type.
 Once we have done an initial import we could filter by 'file_updated' to speed up the query.
@@ -33,7 +46,7 @@ Can you check there are not duplicate dataset rows?
 
 There are no repeated datasets now in the view. The view now also array data, and I don't need to use the view audit_mirror.vw_audit_file_derived_types, correct?
 
-The view above is just runs / anal.yses. It does not include array datasets. These need adding from audit_mirror.vw_dataset_array_file_type. The ERAPRO ega.vw_dataset_filetype view is mapped to EGAPRO via a foreign table to an integrated view should be easy to create using string_agg() in postgresql if necessary.
+The view above is just runs / analyses. It does not include array datasets. These need adding from audit_mirror.vw_dataset_array_file_type. The ERAPRO ega.vw_dataset_filetype view is mapped to EGAPRO via a foreign table to an integrated view should be easy to create using string_agg() in postgresql if necessary.
 
 Ok, I'm updating the data now. If a dataset has type "other" in w_dataset_filetype, should I use the type from vw_dataset_array_file_type?
 
