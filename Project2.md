@@ -93,4 +93,4 @@ For the fixes we have been using a PL/SQL procedure which is called by a cron. A
 The script itself logs its results, but also calls the procedure ega_monitor.fix_web_sample_counts() - other fix procedures are also on ega_monitor.
 
 **How to solve the problem**
-connect to the postgre database, there is a mirror of erapro and audit, try to compare them and update them
+connect to the postgre database, there is a mirror of erapro and audit, try to compare them and update them. /nfs/ega/private/ega/work/config/.databases is the detail of the psql
