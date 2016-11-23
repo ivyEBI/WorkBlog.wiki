@@ -8,6 +8,7 @@ E54 description
 See screenshots.
 Please populate the file format column in the 'dataset_screenshot'. The file format can be taken from the analysis or run xml, for example:
 
+
 <FILES>
 
 <FILE filename="UK10K_SCOOP5013826.vcf.gz" filetype="vcf" checksum_method="MD5" checksum="980aad09354c5bc984e23d2f74efdf3b" unencrypted_checksum="641127f130e67cf39a65a5e245c9ecb"/>
@@ -90,3 +91,6 @@ A trigger in egadev to launch some of those fixes... like the data is read from 
  I have updated website_prod_mirror.dataset table to now include file_types.
 For the fixes we have been using a PL/SQL procedure which is called by a cron. An example is the fix sample counts cron, which runs off pg-vault-003, using this script /nfs/ega/private/ega/work/pagarcia/alerts/fixSampleCounts.sh
 The script itself logs its results, but also calls the procedure ega_monitor.fix_web_sample_counts() - other fix procedures are also on ega_monitor.
+
+**How to solve the problem**
+connect to the postgre database, there is a mirror of erapro and audit, try to compare them and update them
