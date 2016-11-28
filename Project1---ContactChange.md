@@ -20,7 +20,9 @@ Once a stable_id is given(EGAC000**), JA5 can get its corresponding xml file and
                  \<contact\>\</contact\>
              \</Data_set\>
 
+* The UnzipXml class is to unzip xml.gz file
 
+* The xml file is at /nfs/ega/public/box/meta_info/EGA
 
 
 
