@@ -24,7 +24,7 @@ Once a stable_id is given(EGAC000**), JA5 can get its corresponding xml file and
 
 * The xml file is at /nfs/ega/public/box/meta_info/EGA
 
-
+* after updating, please check the website https://ega-archive.org/dacs/EGAC00001000541
 
 
 
