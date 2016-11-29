@@ -3,5 +3,31 @@
 **How to use latest java on server**: /nfs/ega/private/ega/production/java/latest/bin/java
 
 **The Audit database**
-                         - Please check the /bfs/ega/private/ega/work/ivy/code/config
+                         - Check the /nfs/ega/private/ega/work/ivy/code/config
 **The Drupal dataset**
+
+**The postgresql dataset** -Check the  /nfs/ega/private/ega/work/config/.databases
+
+**The Systems wiki**
+http://systems.ebi.ac.uk
+
+**EGA Confluence**
+https://www.ebi.ac.uk/seqdb/confluence/display/EGA/EGA+Home (EGA home)
+https://www.ebi.ac.uk/seqdb/confluence/display/EGA/EBI+EGA+Technical+documentation (main EGA technical endpoint)
+
+https://www.ebi.ac.uk/seqdb/confluence/display/EGA/Java+Archive+Pipeline+Stage+1 (Pipeline Stage 1 doc)
+https://www.ebi.ac.uk/seqdb/confluence/display/EGA/Status+codes+used+in+Archive+Pipeline (Meaning of every pipeline status code)
+
+** EGA Private Github**
+https://github.com/EbiEga/archivePipeline (pipeline code)
+
+https://github.com/EbiEga/archiveCommonsLib (Java library used by the pipeline, include classes for connection to audit and profiler databases)
+
+https://github.com/EbiEga/reencryptionServiceClient (RES Client: Java wrapper for RES service REST API. Used by the pipeline to re-encrypt the files)
+
+**Maven private repositories:**
+http://172.22.70.53:8081/nexus (Variation team Maven private repository. it should be in http://variation-devtools:8081/nexus, but the name is not being resolved now so I pointed the IP address)
+
+http://ena-dev:8081/artifactory/webapp/ (ENA manen private repository)
+
+
