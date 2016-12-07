@@ -29,6 +29,10 @@ https://github.com/EbiEga/reencryptionServiceClient (RES Client: Java wrapper fo
 **Maven private repositories:**
 http://172.22.70.53:8081/nexus (Variation team Maven private repository. it should be in http://variation-devtools:8081/nexus, but the name is not being resolved now so I pointed the IP address)
 
-http://ena-dev:8081/artifactory/webapp/ (ENA manen private repository)
+http://ena-dev:8081/artifactory/webapp/ (ENA maven private repository)
+
+**Compile the whole package:**
+mvn clean package
+
 
 
