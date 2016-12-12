@@ -34,5 +34,8 @@ http://ena-dev:8081/artifactory/webapp/ (ENA maven private repository)
 **Compile the whole package:**
 mvn clean package
 
+**Programming Skill**
+https://en.wikipedia.org/wiki/SOLID_
+
 
 
