@@ -16,3 +16,8 @@ http://nvie.com/posts/a-successful-git-branching-model/
 https://git-scm.com/docs/git-merge
 
 https://git-scm.com/docs/git-rebase
+
+* https://git-scm.com/book/en/v2 : Chapter 1 to understand the reasoning behind version control systems
+* https://www.youtube.com/playlist?list=PLg7s6cbtAD15G8lNyoaYDuKZSKyJrgwB- : From the basics to some advanced stuff
+* https://git-scm.com/book/en/v2 : Chapters 3, 5 and 7 will be useful for your daily work, 10 is interesting as a technical description
+* https://guides.github.com/introduction/flow/ : The GitHub flow
