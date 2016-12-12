@@ -98,3 +98,61 @@ curl -H "Accept: application/octet-stream" http://pg-ega-pro-02:9124/ega/rest/re
 And at the end of the stream you can read the results produced by RES (e.g. that the MD5 you calculated on the stream matches the MD5 calculated by RES; or that the number of bytes matches, etc.). This is not required, just if you have to be sure that everything went correctly (as in the downloader, for example):
  
 curl -H "Accept: application/json" http://pg-ega-pro-02:9124/ega/rest/res/v1/results/e6ef0ec4-4f18-4561-ac17-55f3cd60fdbb
+
+**Saif's document about reencryption**
+Archive Re-encryption
+
+
+Introduction:
+This document is meant to be a placeholder for the description and definition of the EGA archive re-encryption from GPG to AES256 project.
+ This project will allow random access to files for subsequent access in cloud environments, and also facilitate users being able to download slices of bams for areas of particular genomic interest. 
+
+
+Scope
+Rough estimate of amount of data to be re-encrypted=1.3 petabytes
+
+
+Query:
+SELECT sum(file_size)/(1024*1024*1024*1024) from audit_file
+where file_name like '%gpg%'
+and archive_status_id=28
+or archive_status_id=58
+
+
+This is in  ~349241 files
+
+
+Query:
+SELECT
+	count(stable_id)
+FROM
+	audit_file
+WHERE
+	file_name LIKE '%gpg%'
+AND archive_status_id = 28
+OR archive_status_id = 58
+
+
+
+
+Process.
+
+
+Option 1: The file is pulled from the archive, decrypted and placed in a new staging area in the vault. All QC tests/Value addition can then be performed on this file. The file can then be re-encrypted and placed back into the archive. The advantages of this option are (relative) simplicity of process. The disadvantages are the decrypted file will exist on our system (within the vault). This will take up space and has security implications.
+
+
+Option 2:  The file is streamed out of the archive and the stream is multiplexed into QC/value addition processes. The advantages of this are that the file will not exist on our system at any point in a decrypted form. The disadvantages are that this process is far more complex to monitor.
+
+
+
+
+
+
+Additional RES servers in the cluster.
+
+
+Keys:
+Options: One key (passphrase) per file. Each passphrase is then encrypted with a master key. This master key is changed on a regular basis. Encrypted passphrases are stored with each file.
+
+
+Option 2: One key per a subset of files. The dataset is implausible as a unit as files can exist in multiple datasets.
