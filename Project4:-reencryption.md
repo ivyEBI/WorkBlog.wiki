@@ -1,4 +1,5 @@
-Saif email:
+**Saif email:**
+
 Task Description:
 
 
@@ -18,7 +19,8 @@ When the archive_location_id =2 (archived), the file should be marked as reencry
 
 If you can set this process up for one file using the current key then the actual key strategy can be worked out after the sucessful rencrypting and archiving of test files.
 
-Pablo email:
+**Pablo email:**
+
 I think we can work together in the ticket EGADLOAD-25 (https://www.ebi.ac.uk/ena/jira/browse/EGADLOAD-25). Alexander has implemented a new RES (Re-encryption service) that has a new API (described in the attached mail) and he wants to be sure that it would work for the archive process (that is based in a reencryption from GPG to AES256, checking the unencrypted md5, that is calculated by RES).
 
 The archive pipeline has a dependency the "reencryptionServiceClient" (https://github.com/EbiEga/reencryptionServiceClient) that is a Java wrapper over the old RES API. My idea is add the code to manage the new API to the "reencryptionServiceClient", so once we have tested the new API we can change the archive pipeline easily to use it.
@@ -55,3 +57,44 @@ Please let me know if you have any question.. and if anything doesn’t work :)
 
 **Solution**
 get the archivePipline from the github and have a look at the stage 1's java code
+
+**The RES page**
+
+https://www.ebi.ac.uk/seqdb/confluence/pages/viewpage.action?pageId=29739621
+
+** The RES usage command**
+Vault Usage Example
+ 
+The workflow is: (1) set up a re-encryption resource, (2) stream that resource. Setting up the resource produces a UUID, which is cached in RES and describes the details of what is to be streamed. The request is POSTed and the form contains these fields (key-value pairs):
+ 
+    "filepath":""  // File - full path or relative path for Cleversafe
+    "pathtype":""  // Type of Path: "Cleversafe" or "Absolute"
+    "originformat":""  // Origin format: "AES256", "AES128", "SymmetricGPG", "PublicGPG", "Plain"
+    "destinationformat":""  // Destination format: "AES256", "AES128", "SymmetricGPG", "PublicGPG_CRG", "Plain"
+    "originkey":""  // Decryption Key - blank in most cases; determined by format
+    "destinationkey":""  // (Re)Encryption Key (user supplied, or blank if PublicGPG_CRG/Plain is chosen)
+ 
+So; if you want to decrypt a file, the values might be:
+ 
+    "filepath":"/PROSTATE_SNP6/PD7445e.CEL.gpg "  // The relative file path (by which the Cleversafe metadata server knows the file)
+    "pathtype":" Cleversafe "  // All of our archive is in Cleversafe
+    "originformat":" SymmetricGPG "  // This is used for all GPG files in our archive. Cip files would be "AES256"
+    "destinationformat":"Plain"  // You want to decrypt
+    "originkey":""  // blank in this case, picked up from a file
+    "destinationkey":""  // also blank, because you are decrypting
+ 
+The appropriate RES curl call would then be:
+ 
+curl -X POST -F filerequest='{"filepath":"/PROSTATE_SNP6/PD7445e.CEL.gpg","pathtype":"Cleversafe","originformat":"SymmetricGPG","destinationformat":"AES128","originkey":"","destinationkey":"abc"'} -H "Accept: application/json" http://pg-ega-pro-02:9124/ega/rest/res/v1/files
+ 
+The result of this call will be a UUID that identifies this resource. For example:
+ 
+e6ef0ec4-4f18-4561-ac17-55f3cd60fdbb
+ 
+You can then start streaming that resource; the following curl call procudes a binary stream of the (in this case) unencrypted data, which could be redirected to a file, or consumed directly:
+ 
+curl -H "Accept: application/octet-stream" http://pg-ega-pro-02:9124/ega/rest/res/v1/downloads/e6ef0ec4-4f18-4561-ac17-55f3cd60fdbb > _PROSTATE_SNP6_PD7445e.CEL
+ 
+And at the end of the stream you can read the results produced by RES (e.g. that the MD5 you calculated on the stream matches the MD5 calculated by RES; or that the number of bytes matches, etc.). This is not required, just if you have to be sure that everything went correctly (as in the downloader, for example):
+ 
+curl -H "Accept: application/json" http://pg-ega-pro-02:9124/ega/rest/res/v1/results/e6ef0ec4-4f18-4561-ac17-55f3cd60fdbb
