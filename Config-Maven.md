@@ -75,6 +75,8 @@ Add the following things in the pom.xml to make a jar runnable
 
     </build>
 
+**Create maven project**
+mvn -B archetype:generate -DarchetypeGroupId=org.apache.maven.archetypes -DgroupId=uk.ac.ebi.ega -DartifactId=fileImporter
 
 
       
