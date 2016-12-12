@@ -9,3 +9,10 @@ Get into your own directory, select the module you want to clone to your local m
 
 **Find the right version of each module**
 use the 'tag' to find the version you want, and copy the SHA key, then at your terminal type git check sha_key under the module directory.
+
+**Good links**
+http://nvie.com/posts/a-successful-git-branching-model/
+
+https://git-scm.com/docs/git-merge
+
+https://git-scm.com/docs/git-rebase
