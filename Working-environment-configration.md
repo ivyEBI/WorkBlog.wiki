@@ -1,9 +1,11 @@
 **MetaMonit** : http://pg-ega-pro-10.ebi.ac.uk:8104/status/hosts/
 
+**ERAPRO XML files location** : /nfs/ega/public/box/meta_info/EGA/
+
 **How to use latest java on server**: /nfs/ega/private/ega/production/java/latest/bin/java
 
 **The Audit database**
-                         - Check the /nfs/ega/private/ega/work/ivy/code/config
+                         - Check the /nfs/ega/private/ega/work/ivy/code/JA5/src/main/resources/configJA5.properties
 
 **The Drupal dataset**
 
