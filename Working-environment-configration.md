@@ -37,7 +37,9 @@ http://ena-dev:8081/artifactory/webapp/ (ENA maven private repository)
 mvn clean package
 
 **Programming Skill**
-https://en.wikipedia.org/wiki/SOLID_
+https://en.wikipedia.org/wiki/SOLID
 
+**The ERAPRO database**
+port 1541, host ora-vm-009.ebi.ac.uk, connection name is ERAPROP, password is changeme
 
 
