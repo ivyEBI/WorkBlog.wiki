@@ -42,4 +42,9 @@ https://en.wikipedia.org/wiki/SOLID
 **The ERAPRO database**
 port 1541, host ora-vm-009.ebi.ac.uk, connection name is ERAPROP, password is changeme
 
+**Update mysql database with commit**
+SET autocommit = 0;
 
+START TRANSACTION;
+  UPDATE ...;
+COMMIT
