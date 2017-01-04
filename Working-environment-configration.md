@@ -39,6 +39,9 @@ mvn clean package
 **Programming Skill**
 https://en.wikipedia.org/wiki/SOLID
 
+**PEA database**
+/nfs/ega/private/ega/production/HELPDESK_UTILS/config ---- the last one
+
 **The ERAPRO database**
 port 1541, host ora-vm-009.ebi.ac.uk, connection name is ERAPROP, password is changeme
 
