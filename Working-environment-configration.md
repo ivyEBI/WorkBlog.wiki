@@ -1,3 +1,4 @@
+**The latest version of Java** /nfs/ega/private/ega/production/java/latest/bin/java
 **MetaMonit** : http://pg-ega-pro-10.ebi.ac.uk:8104/status/hosts/
 
 **ERAPRO XML files location** : /nfs/ega/public/box/meta_info/EGA/
