@@ -7,3 +7,8 @@ This process should then be monitored using the 'archive' table in profiler.
 When the archive_location_id =2 (archived), the file should be marked as 're encrypted and deleted from staging. This marking should happen in the new tables only.
 If you can set this process up for one file using the current key then the actual key strategy can be worked out after the successful re-encrypting and archiving of test files.
 Any questions can be answered by me or Pablo.
+
+**The profiler database**
+jdbc:mysql://mysql-var-ega-pro-filer-prod:4320/ega_ARCHIVE
+
+user:ivyding password:ivyding
