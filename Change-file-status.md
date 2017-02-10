@@ -1,0 +1,1 @@
+Check tables in the audit database. if the file status needs to change, check the log table and make sure it has 28 status, otherwise check the location (box) to make sure it has pgp file, otherwise cannot change the file status and have to report to Jeff.
