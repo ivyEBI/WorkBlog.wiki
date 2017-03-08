@@ -21,3 +21,10 @@ https://git-scm.com/docs/git-rebase
 * https://www.youtube.com/playlist?list=PLg7s6cbtAD15G8lNyoaYDuKZSKyJrgwB- : From the basics to some advanced stuff
 * https://git-scm.com/book/en/v2 : Chapters 3, 5 and 7 will be useful for your daily work, 10 is interesting as a technical description
 * https://guides.github.com/introduction/flow/ : The GitHub flow
+
+**Push table**
+git init
+git add .
+git commit -m "First commit"
+git remote add <the url>
+git push -u origin master
