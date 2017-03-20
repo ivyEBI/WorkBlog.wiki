@@ -55,6 +55,6 @@ Vault disk usage
 If it goes over 80%, check if the pipeline is working well. 
 ----------
 Have to check the ega-monitor email everyday morning. 
-* log onto the profiler database
+* log onto the audit database
 * select * from audit_file where archive_status_id = 14 order by file_updated asc
 * Then run the stage3 program by crontab (New Archive pipeline)
