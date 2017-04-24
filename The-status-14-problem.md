@@ -1,5 +1,6 @@
 once the ega-monitor emailed the status 14 files, check it in the audit_file table in the audit database, and then check them in the profiler database (file,archive tables), if no record in the profiler database, then please do the following steps.
 
+****If there are many files in status = 14, check the crontab the stage3 is disable
 
 Email from pablo
 That file in status 14 has a record in the profiler "file" table but the one in the "archive" table is not there:
