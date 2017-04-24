@@ -1,8 +1,11 @@
 once the ega-monitor emailed the status 14 files, check it in the audit_file table in the audit database, and then check them in the profiler database (file,archive tables), if no record in the profiler database, then please do the following steps.
 
-****If there are many files in status = 14, check the crontab the stage3 is disable
+****If there are many files in status = 14
+ 1 Check if the cron for stage 3 is disabled
+ 2 If the cron is enabled, check if there is a 'dead' job for stage 3 in the LSF (a job that has been in the cluster for long but is really not doing anything). Until this job finish, a new job for stage 3 wont be launched.
+ 3 if the cron is enabled and there is no dead job, stage 3 is working well. Now please follow the following steps.
 
-Email from pablo
+------------
 That file in status 14 has a record in the profiler "file" table but the one in the "archive" table is not there:
 
 SELECT * FROM archive WHERE name LIKE '%PV934_BMMNC_CHX.bam.cip' -> returns one row, with fileId 1424979
