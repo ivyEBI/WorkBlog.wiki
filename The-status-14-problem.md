@@ -1,4 +1,5 @@
 Get monitor email - * files stuck in status 14
+
 1 If there are lots of files in 14
 1a check the stage 3 job is disabled in crontab.
 1b If the cron is enabled, check if there is a 'dead' job for stage 3 in the LSF (a job that has been in the cluster for long but is really not doing anything). Until this job finish, a new job for stage 3 wont be launched.
