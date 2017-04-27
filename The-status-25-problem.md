@@ -5,3 +5,6 @@
 3 set file status to 14
 
 4 it should go to 28 automatically.
+
+
+ps /nfs/ega/private/ega/test_production/Archive_pipeline/stage1/pipelineLog.sh file_stable_id is to check the logs
