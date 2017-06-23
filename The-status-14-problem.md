@@ -33,3 +33,9 @@ You should see some messages telling it has found one row in the archive table, 
 4d Go to the profiler database, look the file in the "archive" table and set "archive_action_id" to 3 (means replace file), fire_action_id to NULL, fire_exit_code to NULL (or empty or 0 if NULL is not valid) and fire_exit_reason to NULL. FIRE will create a new job. If you refresh the row in the archive table will see that a new fire_action_id has been added. When FIRE finish, will update (hopefully) the archive_location_id value to 2, and the fire_exit_code to 0.
 
 4e Update the file in audit_file manually to 14. Then stage 3 will verify the md5 and the file will go to 28 (wait a couple of minutes for that). 
+
+
+****How to check the LSF jobs
+log onto the erapro
+
+bjobs -w
