@@ -9,5 +9,6 @@ select * from audit_file where archive_status_id = 22;
  use the cleversafe to double check it again (there is a script to do that);Check whether it is archived md5 is equals to the internal md5. check the profiler database, and then check the ega box.
 
 https://www.ebi.ac.uk/seqdb/confluence/display/EGA/Working+with+Cleversafe
+if the file is there, then use tmp_stage_3.pl
 
 4 if the previous status is 14. check using the  tmp_stage_3.pl to change the status id
