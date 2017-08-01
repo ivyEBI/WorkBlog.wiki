@@ -12,3 +12,4 @@ https://www.ebi.ac.uk/seqdb/confluence/display/EGA/Working+with+Cleversafe
 if the file is there, then use tmp_stage_3.pl
 
 4 if the previous status is 14. check using the  tmp_stage_3.pl to change the status id
+perl tmp_stage_3.pl EGAF00001701959  `cat /nfs/ega/private/ega/work/saif/CVS_LOCAL/ega-configurations/keys/CGP_internal`
