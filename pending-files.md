@@ -1,0 +1,3 @@
+There is a file at status 28 in the audit database, and has records in the profiler database (file, archive tables) but it is pending in the PEA. Then run the following code
+
+mysql -u -p -hpg-mysql-vault-ega-drupal -P4357  prod_ega_accounts -e "SELECT stable_id from file where status='pending'" | xargs -I xxx  mysql -u -p -hpg-mysql-vault-ega-prod -P4189 ega_audit_ve_vault_archive_test -e "SELECT stable_id from audit_file where archive_status_id=28 and stable_id='xxx'" | grep -v stable_id | xargs -I xxx mysql -u -p -hpg-mysql-vault-ega-drupal -P4357  prod_ega_accounts -e "UPDATE file set status='available' where stable_id='xxx'"
