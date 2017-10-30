@@ -1,0 +1,2 @@
+Question: Some Sanger sequencing data's md5 was generated from the run xml in the ERAPRO database, but cannot updated to the Audit database, have to check the file importer script.
+(The microarray data generated into the ega-box-03 which has the md5 files in the directory it works)
