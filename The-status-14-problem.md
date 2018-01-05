@@ -39,3 +39,6 @@ You should see some messages telling it has found one row in the archive table, 
 log onto the erapro
 
 bjobs -w
+
+---------
+checked the files before 20/12/2017
