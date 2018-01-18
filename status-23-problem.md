@@ -5,3 +5,5 @@
 3 Before changing the profiler, make sure the original file is in the public box. 
 
 4 The file will go to status 28
+------------------------------
+if the ega file is not in public box, then have to check whether it used to be the status 28
