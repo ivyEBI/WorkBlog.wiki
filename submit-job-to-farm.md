@@ -1,0 +1,1 @@
+bsub -q production-rh7 <the code command>
