@@ -1,0 +1,1 @@
+1 mvn package/install -DskipTests is to skip the test code
