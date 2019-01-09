@@ -29,3 +29,15 @@ study text);
 - get how many samples for each HP node.
 
 8 there is a problem - some sample's phenotype attributes are mapped to more than one ontology term.
+
+9 grep -v 'Endosteal hyperostosis, Worth type\|,Intellectual disability, profound\|CD4-positive, alpha-beta memory T cell\|Cerebellar ataxia, Cayman type\|Female external genitalia in individual with 46,XY karyotype\|endometrial endometrioid adenocarcinoma, variant with squamous differentiation\|CD8-positive, alpha-beta T cell\|central memory CD4-positive, alpha-beta T cell\|effector memory CD4-positive, alpha-beta T cell\|naive thymus-derived CD4-positive, alpha-beta T cell\|CD4-positive, alpha-beta T cell\|Congenital muscular dystrophy, Ullrich type\|Congenital muscular dystrophy, Fukuyama type' Modified_EGAphenotype_after_zooma_final.txt > Modified_EGAphenotype_after_zooma_part2.txt
+
+10 grep 'Endosteal hyperostosis, Worth type\|,Intellectual disability, profound\|CD4-positive, alpha-beta memory T cell\|Cerebellar ataxia, Cayman type\|Female external genitalia in individual with 46,XY karyotype\|endometrial endometrioid adenocarcinoma, variant with squamous differentiation\|CD8-positive, alpha-beta T cell\|central memory CD4-positive, alpha-beta T cell\|effector memory CD4-positive, alpha-beta T cell\|naive thymus-derived CD4-positive, alpha-beta T cell\|CD4-positive, alpha-beta T cell\|Congenital muscular dystrophy, Ullrich type\|Congenital muscular dystrophy, Fukuyama type' Modified_EGAphenotype_after_zooma_final.txt > Modified_EGAphenotype_after_zooma_part1.txt
+
+11 modify the Modified_EGAphenotype_after_zooma_part1.txt and combine Modified_EGAphenotype_after_zooma_part1.txt and Modified_EGAphenotype_after_zooma_part2.txt together
+
+12 modify  c,hepatic failure, early-onset
+           T3,3, 3', 
+           malignant,malignant hyperthermia, susceptibility to
+           T5,CD4-positive, CD25-positive
+13 load the file into table and then update zooma_output set ontology_term = trim(ontology_term);
