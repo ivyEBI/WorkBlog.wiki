@@ -8,8 +8,8 @@
 4 modify the file by
   
 4.1 get rid of 'Did not map' grep -v 'Di not map' 
-4.2 get the ';' by grep -v ';' filename > filename1 and modify the filename1 ; -> ,  and , -> ;
-4.3 combine the files into modified_EGAphenotype_after_zooma_final.txt
+4.2 sed /,/;/g file1> file2
+4.3 use excel to open file2 and save as csv
 
 5 Create a table
 create table zooma_output(
