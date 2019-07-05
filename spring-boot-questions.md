@@ -15,10 +15,11 @@ fetchType.EAGER - All to-one relationship
 get all elements of a relationship when selecting the root entity
 fetchType.LAZY - All to-many relationship
 
+3 @** tips
+1 Circuit Breaker
+You will build a micro service application that uses the Circuit Breaker pattern to gracefully degrade functionality when a method call fails. User of the Circuit Breaker pattern can allow a micro service to continue operating when a related service fails, preventing the failure from cascading and giving the failing service time to recover. 
 
-
-3 @*** tips
-1 Hystrix 简介
+2 Hystrix
 在微服务架构中，微服务之间通过网络进行通信，存在相互依赖，当其中一个服务不可用时，有可能会造成雪崩效应。要防止这样的情况，必须要有容错机制来保护服务。 Hystrix是Netflix开源的一个延迟和容错库，它主要实现了以下几点：
 包裹请求 使用HystrixCommand（或HystrixObservableCommand）包裹对依赖的调用逻辑，每个命令在独立线程中执行。
 跳闸机制 当某服务的错误率超过一定阈值时，Hystrix可以自动或手动跳闸，停止请求该服务一段时间。
